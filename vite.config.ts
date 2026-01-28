@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Base path for GitHub Pages (repository name)
+  base: '/poc-shopeepay/',
   plugins: [
     react({
       babel: {
@@ -12,7 +14,7 @@ export default defineConfig({
   ],
   server: {
     proxy: {
-      // Proxy ShopeePay API requests to handle CORS
+      // Proxy ShopeePay API requests to handle CORS (dev only)
       // [*inferred URL - actual sandbox URL may differ*]
       '/api/shopeepay': {
         target: 'https://api.uat.wallet.airpay.vn',

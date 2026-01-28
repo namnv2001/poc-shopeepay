@@ -13,8 +13,12 @@ import {
 } from '../utils/signature';
 
 // ShopeePay Sandbox API Base URL
-// [*inferred from documentation - actual URL may vary*]
-const API_BASE_URL = '/api/shopeepay'; // Proxied through Vite
+// In development: use Vite proxy to avoid CORS
+// In production (GitHub Pages): call API directly (may have CORS restrictions)
+// [*inferred URL - actual sandbox URL may differ*]
+const API_BASE_URL = import.meta.env.DEV
+  ? '/api/shopeepay' // Proxied through Vite in dev
+  : 'https://api.uat.wallet.airpay.vn'; // Direct API in production
 
 /**
  * Create Dynamic QR for MPM Flow (PC Web)
